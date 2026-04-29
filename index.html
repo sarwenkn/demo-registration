@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Registration – 12 May 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; min-height: 100vh; padding: 2rem 1rem; color: #111; }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; padding: 2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 6px; margin-bottom: 1rem; }
+  h1 { font-size: 22px; font-weight: 600; color: #111; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #6b7280; line-height: 1.6; }
+  .divider { border: none; border-top: 1px solid #f0f0f0; margin: 1.5rem 0; }
+  .field { margin-bottom: 1.25rem; }
+  label.field-label { display: block; font-size: 11.5px; font-weight: 600; color: #6b7280; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  input[type=text], input[type=tel] { width: 100%; height: 42px; padding: 0 13px; font-size: 14px; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; color: #111; outline: none; transition: border-color 0.15s, box-shadow 0.15s; font-family: inherit; }
+  input[type=text]:focus, input[type=tel]:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.12); background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .section-label { font-size: 11.5px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .period-label { font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .period-label::after { content: ''; flex: 1; height: 1px; background: #f0f0f0; }
+  .period-label.lunch-label { color: #d97706; }
+  .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .slot-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 11px 6px 9px; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 9px; cursor: pointer; transition: all 0.12s; font-family: inherit; width: 100%; }
+  .slot-btn:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; }
+  .slot-btn.selected { background: #eff6ff; border-color: #3b82f6; border-width: 2px; }
+  .slot-btn.lunch-slot { border-color: #fcd34d; }
+  .slot-btn.lunch-slot:hover:not(:disabled) { background: #fffbeb; border-color: #f59e0b; }
+  .slot-btn.lunch-slot.selected { background: #fffbeb; border-color: #f59e0b; border-width: 2px; }
+  .slot-btn .stime { font-size: 13px; font-weight: 600; color: #111; }
+  .slot-btn.selected .stime { color: #1d4ed8; }
+  .slot-btn.lunch-slot.selected .stime { color: #92400e; }
+  .slot-btn .srange { font-size: 10px; color: #9ca3af; margin-top: 2px; }
+  .slot-btn.selected .srange { color: #3b82f6; }
+  .slot-btn.lunch-slot.selected .srange { color: #d97706; }
+  .slot-btn .scap { font-size: 10px; color: #9ca3af; margin-top: 4px; }
+  .slot-btn.selected .scap { color: #3b82f6; }
+  .slot-btn.lunch-slot.selected .scap { color: #d97706; }
+  .slot-btn.full { opacity: 1; cursor: not-allowed; background: #fafafa; }
+  .slot-btn.full .stime, .slot-btn.full .srange { color: #d1d5db; }
+  .slot-btn.full .scap { color: #ef4444; opacity: 1; }
+  .slot-btn:disabled { cursor: not-allowed; }
+  .loading-slots { text-align: center; padding: 2rem; color: #9ca3af; font-size: 13px; }
+  .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid #e4e4e7; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 8px; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .submit-btn { width: 100%; height: 46px; background: #111; color: #fff; border: none; border-radius: 9px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 1.75rem; transition: opacity 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; }
+  .submit-btn:hover:not(:disabled) { opacity: 0.82; }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .submit-btn:active:not(:disabled) { transform: scale(0.99); }
+  .success { display: none; text-align: center; padding: 2.5rem 1rem; }
+  .checkmark { width: 56px; height: 56px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+  .success h2 { font-size: 20px; font-weight: 600; color: #111; margin-bottom: 8px; }
+  .success p { font-size: 14px; color: #6b7280; line-height: 1.7; }
+  .err { border-color: #ef4444 !important; }
+  .slot-err { outline: 2px solid #ef4444; border-radius: 10px; }
+  .error-msg { font-size: 13px; color: #ef4444; margin-top: 10px; text-align: center; display: none; }
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; }
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="formCard">
+    <div>
+      <div class="badge">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 3V1.5M11 3V1.5M2 7h12"/></svg>
+        10-min demo session &middot; 12 May 2026
+      </div>
+      <h1>Book your demo slot</h1>
+      <p class="sub">Reserve a personal walkthrough with our team. Each session is 10 minutes within a 30-minute slot.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="row">
+      <div class="field">
+        <label class="field-label" for="name">Full name</label>
+        <input type="text" id="name" placeholder="Ahmad Razif" autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="field-label" for="desig">Designation</label>
+        <input type="text" id="desig" placeholder="Product Manager">
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="field-label" for="company">Company name</label>
+        <input type="text" id="company" placeholder="Acme Sdn Bhd">
+      </div>
+      <div class="field">
+        <label class="field-label" for="contact">Contact number</label>
+        <input type="tel" id="contact" placeholder="+60 12-345 6789" autocomplete="tel">
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-label">Preferred time slot &mdash; Tuesday, 12 May 2026</div>
+    <div id="allSlots"><div class="loading-slots"><span class="spinner"></span>Loading available slots...</div></div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#fafafa;border:1px solid #e4e4e7"></div>Available (4 spots)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fffbeb;border:1px solid #fcd34d"></div>Lunch hour (2 spots)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fafafa;border:1px solid #e4e4e7;opacity:0.4"></div>Fully booked</div>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <button class="submit-btn" id="submitBtn" onclick="handleSubmit()" disabled>
+      Confirm registration
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </button>
+  </div>
+
+  <div class="success" id="successCard">
+    <div class="checkmark">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h2>You're booked!</h2>
+    <p id="successMsg"></p>
+  </div>
+</div>
+
+<script>
+  let selectedSlot = null;
+  const allSlots = [];
+
+  function fmt(h, m) {
+    const ampm = h < 12 ? 'AM' : 'PM';
+    const hh = h % 12 === 0 ? 12 : h % 12;
+    return hh + ':' + String(m).padStart(2, '0') + ' ' + ampm;
+  }
+
+  function isLunch(h) { return h >= 12 && h < 14; }
+
+  // Build slot definitions
+  let h = 9, m = 0;
+  while (true) {
+    const totalMin = h * 60 + m;
+    if (totalMin >= 18 * 60) break;
+    const endMin = totalMin + 30;
+    const eh = Math.floor(endMin / 60), em = endMin % 60;
+    const lunch = isLunch(h);
+    allSlots.push({
+      key: 'slot_' + allSlots.length,
+      label: fmt(h, m),
+      range: fmt(h, m) + ' \u2013 ' + fmt(eh, em),
+      bookings: 0,
+      max: lunch ? 2 : 4,
+      lunch
+    });
+    m += 30;
+    if (m >= 60) { h++; m = 0; }
+  }
+
+  const container = document.getElementById('allSlots');
+
+  function renderSlots(liveBookings) {
+    // Merge live booking counts
+    allSlots.forEach(s => { s.bookings = liveBookings[s.key] || 0; });
+
+    container.innerHTML = '';
+
+    const periods = [
+      { label: 'Morning', sublabel: '9:00 AM \u2013 12:00 PM', isLunch: false, indices: [] },
+      { label: 'Lunch hour', sublabel: '12:00 PM \u2013 2:00 PM \u00b7 2 spots per slot', isLunch: true, indices: [] },
+      { label: 'Afternoon', sublabel: '2:00 PM \u2013 6:00 PM', isLunch: false, indices: [] },
+    ];
+
+    allSlots.forEach((s, i) => {
+      const totalH = Math.floor((9 * 60 + i * 30) / 60);
+      if (totalH < 12) periods[0].indices.push(i);
+      else if (totalH < 14) periods[1].indices.push(i);
+      else periods[2].indices.push(i);
+    });
+
+    periods.forEach(period => {
+      const pLabel = document.createElement('div');
+      pLabel.className = 'period-label' + (period.isLunch ? ' lunch-label' : '');
+      pLabel.textContent = period.label + ' \u00b7 ' + period.sublabel;
+      container.appendChild(pLabel);
+
+      const grid = document.createElement('div');
+      grid.className = 'slots-grid';
+
+      period.indices.forEach(i => {
+        const slot = allSlots[i];
+        const isFull = slot.bookings >= slot.max;
+        const avail = slot.max - slot.bookings;
+        const btn = document.createElement('button');
+        btn.className = 'slot-btn' + (slot.lunch ? ' lunch-slot' : '') + (isFull ? ' full' : '');
+        btn.disabled = isFull;
+        btn.dataset.index = i;
+        btn.innerHTML =
+          '<span class="stime">' + slot.label + '</span>' +
+          '<span class="srange">' + slot.range + '</span>' +
+          '<span class="scap">' + (isFull ? 'Full' : avail + ' spot' + (avail !== 1 ? 's' : '') + ' left') + '</span>';
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+          this.classList.add('selected');
+          selectedSlot = i;
+          container.classList.remove('slot-err');
+        });
+        grid.appendChild(btn);
+      });
+
+      container.appendChild(grid);
+    });
+
+    document.getElementById('submitBtn').disabled = false;
+  }
+
+  // Load live slot availability on page load
+  async function loadSlots() {
+    try {
+      const res = await fetch('/api/get-slots');
+      const data = await res.json();
+      renderSlots(data.slots || {});
+    } catch (e) {
+      renderSlots({});
+    }
+  }
+
+  loadSlots();
+
+  async function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const desig = document.getElementById('desig').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    let ok = true;
+
+    [['name', name], ['desig', desig], ['company', company], ['contact', contact]].forEach(([id, v]) => {
+      const el = document.getElementById(id);
+      if (!v) { el.classList.add('err'); ok = false; }
+      else el.classList.remove('err');
+    });
+
+    if (selectedSlot === null) { container.classList.add('slot-err'); ok = false; }
+    if (!ok) return;
+
+    const btn = document.getElementById('submitBtn');
+    const errMsg = document.getElementById('errorMsg');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Confirming...';
+    errMsg.style.display = 'none';
+
+    try {
+      const slot = allSlots[selectedSlot];
+      const res = await fetch('/api/book-slot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name, designation: desig, company, contact,
+          slotKey: slot.key,
+          slotLabel: slot.range
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (res.status === 409) {
+          errMsg.textContent = 'Sorry, this slot just filled up. Please choose another.';
+        } else {
+          errMsg.textContent = data.error || 'Something went wrong. Please try again.';
+        }
+        errMsg.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = 'Confirm registration <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+        await loadSlots(); // Refresh slot counts
+        return;
+      }
+
+      document.getElementById('formCard').style.display = 'none';
+      document.getElementById('successCard').style.display = 'block';
+      document.getElementById('successMsg').textContent =
+        name + ', your demo is confirmed for the ' + slot.range + ' slot on Tuesday, 12 May 2026. Our team will be in touch shortly.';
+
+    } catch (e) {
+      errMsg.textContent = 'Network error. Please check your connection and try again.';
+      errMsg.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML = 'Confirm registration <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+    }
+  }
+
+  ['name', 'desig', 'company', 'contact'].forEach(id => {
+    document.getElementById(id).addEventListener('input', function () { this.classList.remove('err'); });
+  });
+</script>
+</body>
+</html>
